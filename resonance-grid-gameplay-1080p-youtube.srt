@@ -1,0 +1,132 @@
+1
+00:00:00,350 --> 00:00:03,244
+Welcome to Resonance Grid, a daily color puzzle.
+
+2
+00:00:03,244 --> 00:00:06,439
+Your goal is to make every row and every column calm.
+
+3
+00:00:06,439 --> 00:00:08,429
+A calm line holds only one color.
+
+4
+00:00:08,429 --> 00:00:11,021
+Dark cells are empty, and they don't count.
+
+5
+00:00:11,971 --> 00:00:14,123
+First, let's try the Hint button.
+
+6
+00:00:14,123 --> 00:00:16,014
+Hmm, nothing visible happens.
+
+7
+00:00:16,014 --> 00:00:17,906
+That's our first tester note.
+
+8
+00:00:18,856 --> 00:00:21,106
+To play, tap a tile to select it.
+
+9
+00:00:21,106 --> 00:00:26,151
+A move panel opens with three kinds of moves: Gravity, Shift, and Recolor.
+
+10
+00:00:26,151 --> 00:00:27,993
+Every move you make counts.
+
+11
+00:00:28,943 --> 00:00:29,920
+Let's try Shift.
+
+12
+00:00:29,920 --> 00:00:32,487
+The whole row rolls one step to the right,
+
+13
+00:00:32,487 --> 00:00:36,215
+so the purple tile moves over, and Moves Used goes up to one.
+
+14
+00:00:37,165 --> 00:00:41,119
+Next, I'll select a cell in column two, to try Gravity.
+
+15
+00:00:42,165 --> 00:00:45,454
+Gravity makes tiles fall down into empty spaces.
+
+16
+00:00:45,454 --> 00:00:46,619
+But look closely.
+
+17
+00:00:46,619 --> 00:00:50,936
+Columns three, four, and five dropped too, not just column two.
+
+18
+00:00:50,936 --> 00:00:52,443
+That looks like a bug.
+
+19
+00:00:53,393 --> 00:00:56,567
+Let's press Reset, to get the original board back.
+
+20
+00:00:57,517 --> 00:00:59,201
+Now for the real solution.
+
+21
+00:00:59,201 --> 00:01:02,050
+The board is all pink, except for two tiles.
+
+22
+00:01:02,050 --> 00:01:04,187
+I'll select the purple one first.
+
+23
+00:01:05,137 --> 00:01:06,630
+And recolor it to pink.
+
+24
+00:01:06,630 --> 00:01:09,290
+Two lines are now calm, and two are left.
+
+25
+00:01:10,240 --> 00:01:14,357
+Next, select the blue tile, and recolor it to pink as well.
+
+26
+00:01:15,307 --> 00:01:16,073
+Calm reached!
+
+27
+00:01:16,073 --> 00:01:18,133
+Every row and column is in harmony.
+
+28
+00:01:18,133 --> 00:01:20,429
+The puzzle is solved in just two moves,
+
+29
+00:01:20,429 --> 00:01:22,784
+and the daily streak goes up to one day.
+
+30
+00:01:24,607 --> 00:01:25,952
+That's Resonance Grid.
+
+31
+00:01:25,952 --> 00:01:27,601
+Select a tile, pick a move,
+
+32
+00:01:27,601 --> 00:01:30,779
+and calm the whole board in as few moves as you can.
+
+33
+00:01:30,779 --> 00:01:32,001
+Thanks for watching!
+
