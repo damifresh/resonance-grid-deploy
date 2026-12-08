@@ -3,8 +3,8 @@
  * board. Moves are pure and deterministic — the same (board, move) always
  * yields the same result.
  *
- *  - gravity: every column shifts down so tiles "settle" (empty cells rise to
- *    the top). Cheap, predictable, never fails.
+ *  - gravity: the selected cell's column settles so tiles drop to the bottom
+ *    (empty cells rise to the top). Other columns are untouched.
  *  - shift:   one row shifts one column to the right, wrapping (rotated by 1).
  *  - recolor: change a cell's color to any of the other (COLORS-1) colors.
  */
@@ -28,77 +28,24 @@ export function isLegal(m: Move, b: Board): boolean {
     if (m.arg === c.color) return false;
     return true;
   }
-
-// Simple legality check used by the engine (gravity/shift are always allowed)
-function simpleIsLegal(m: Move, b: Board): boolean {
-  if (m.cellIndex < 0 || m.cellIndex >= b.cells.length) return false;
-  const c = b.cells[m.cellIndex];
-  if (c.locked) return false;
-  if (m.type === 'recolor') {
-    if (m.arg === undefined || m.arg < 1 || m.arg >= COLORS) return false;
-    if (m.arg === c.color) return false;
-    return true;
-  }
-  // Gravity and shift are always legal – UI can filter no‑ops.
   return m.type === 'gravity' || m.type === 'shift';
 }
 
-  // if (m.type !== 'gravity' && m.type !== 'shift') return false;
-  // A gravity/shift only does something if the column/row isn't already calm
-  // along the axis it acts on. Withholding it otherwise keeps the move set
-  // honest (and stops a "gravity" that would settle the whole board).
-  // if (m.type === 'gravity') {
-  //   for (let r = 0; r < BOARD_SIZE; r++) {
-  //       const i = idx(r, m.cellIndex % BOARD_SIZE);
-      if (cells[i].color === 0 && r < BOARD_SIZE - 1 && cells[idx(r + 1, m.cellIndex % BOARD_SIZE)].color !== 0) return false;
-    }
-    // column already settled -> applying would be a no-op
-  } else {
-    const r = Math.floor(m.cellIndex / BOARD_SIZE);
-    for (let c = 0; c < BOARD_SIZE; c++) {
-      if (cells[idx(r, (c + 1) % BOARD_SIZE)].color !== cells[idx(r, c)].color) return true;
-    }
-    return false; // row already fully uniform
-  }
-  return true;
-}
-
 function applyGravity(b: Board, m: Move): Board {
-  // Settle a SINGLE column: the one the selected cell sits in. Empty cells rise
-  // to the top of that column; tiles drop to the bottom, preserving order.
+  // Settle a SINGLE column: the one the selected cell sits in. Tiles drop to
+  // the bottom of that column (keeping their order); empty cells rise to the top.
   const c = m.cellIndex % BOARD_SIZE;
   const cells = b.cells;
-  // gather non-zero colors in the column, preserving top-to-bottom order
   const col: number[] = [];
   for (let r = 0; r < BOARD_SIZE; r++) {
     const v = cells[idx(r, c)].color;
     if (v !== 0) col.push(v);
   }
+  const empty = BOARD_SIZE - col.length;
   for (let r = 0; r < BOARD_SIZE; r++) {
-    const fromTop = r >= BOARD_SIZE - col.length;
-    cells[idx(r, c)].color = fromTop ? col[r - (BOARD_SIZE - col.length)] : 0;
+    cells[idx(r, c)].color = r >= empty ? col[r - empty] : 0;
   }
   return b;
-}
-
-/**
- * Inverse of a single-column gravity. Given the board AFTER gravity on `c`,
- * restore the exact column that existed before: the same tiles, moved back up
- * by `rise` empty slots (top-aligned). Used by the solver. Does not mutate.
- */
-export function liftColumn(b: Board, c: number): Board {
-  const nb = cloneBoard(b);
-  const cells = nb.cells;
-  const col: number[] = [];
-  for (let r = 0; r < BOARD_SIZE; r++) {
-    const v = cells[idx(r, c)].color;
-    if (v !== 0) col.push(v); // non-zero tiles, in current (settled) order
-  }
-  const rise = BOARD_SIZE - col.length; // number of trailing empty slots gravity added
-  for (let r = 0; r < BOARD_SIZE; r++) {
-    cells[idx(r, c)].color = r < rise ? col[r - rise] : 0;
-  }
-  return nb;
 }
 
 function applyShift(b: Board, m: Move): Board {
@@ -123,7 +70,7 @@ function applyRecolor(b: Board, m: Move): Board {
 }
 
 export function applyMove(b: Board, m: Move): Board {
-  if (!simpleIsLegal(m, b)) return b;
+  if (!isLegal(m, b)) return b;
   const n = cloneBoard(b);
   switch (m.type) {
     case 'gravity':
