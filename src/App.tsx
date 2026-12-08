@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  applyMove, boardWithScratch, canonicalSolve, describeMove,
+  applyMove, boardWithScratch, canonicalSolve,
   decorativeStreakPips, generateDailyBoard, getBoardScore, isLegal, isSolved,
   listMovesForCell, rc, searchSolution, suggestOneMove,
   type Board, type Move,
@@ -261,10 +261,6 @@ export default function App() {
             <span style={{marginLeft:'auto', fontSize:12, color:'var(--text-dim)'}}>{dateISO}</span>
           </div>
 
-          <div className="replay">
-            <h4>Daily seed · 4 moves</h4>
-            <pre>{boardWithScratch(dateISO).scratch.map((m, i) => `${i + 1}. ${describeMove(m)}`).join('\n')}</pre>
-          </div>
         </div>
       </div>
 

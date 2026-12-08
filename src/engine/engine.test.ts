@@ -137,6 +137,26 @@ if (hint) {
   );
 }
 
+// 9. Gravity settles ONLY the selected column (regression: it used to settle all columns)
+{
+  // Column 2 has a gap under a tile; column 3 also has a gap that must stay put.
+  const grid: number[][] = [
+    [4, 4, 4, 4, 4, 4],
+    [4, 4, 0, 0, 4, 4],
+    [4, 4, 0, 4, 4, 4],
+    [4, 4, 4, 0, 4, 4],
+    [4, 4, 0, 4, 4, 4],
+    [4, 4, 4, 4, 4, 4],
+  ];
+  const before = fromColors(grid.flat());
+  const after = applyMove(before, { cellIndex: 3 * BOARD_SIZE + 2, type: 'gravity' });
+  const colOf = (bd: typeof before, c: number) =>
+    Array.from({ length: BOARD_SIZE }, (_, r) => bd.cells[r * BOARD_SIZE + c].color).join('');
+  check('gravity settles the selected column', colOf(after, 2) === '000444', colOf(after, 2));
+  const othersUnchanged = [0, 1, 3, 4, 5].every((c) => colOf(after, c) === colOf(before, c));
+  check('gravity leaves other columns untouched', othersUnchanged, `col3=${colOf(after, 3)}`);
+}
+
 console.log('');
 if (failures) {
   console.log(`FAILED ${failures} check(s)`);

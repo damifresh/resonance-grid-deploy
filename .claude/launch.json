@@ -1,6 +1,6 @@
 {
   "version": "0.0.1",
   "configurations": [
-    { "name": "devvit-client-preview", "runtimeExecutable": "npx", "runtimeArgs": ["vite", "preview", "--outDir", "resonance-grid/dist/client", "--port", "5179", "--strictPort"], "port": 5179 }
+    { "name": "devvit-client-preview", "runtimeExecutable": "npx", "runtimeArgs": ["vite", "preview", "--outDir", "devvit/dist/client", "--port", "5179", "--strictPort"], "port": 5179 }
   ]
 }
